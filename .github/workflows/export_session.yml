@@ -1,0 +1,17 @@
+name: Export Qwen Session
+on: [workflow_dispatch]
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Export
+        env:
+          QWEN_SESSION_JSON: ${{ secrets.QWEN_SESSION_JSON }}
+        run: |
+          mkdir -p out
+          printf '%s' "$QWEN_SESSION_JSON" > out/session_qwen.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qwen-session
+          path: out/session_qwen.json
+          retention-days: 1
